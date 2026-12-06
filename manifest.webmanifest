@@ -1,0 +1,17 @@
+{
+  "name": "El arcoíris de las letras",
+  "short_name": "Arcoíris",
+  "description": "Aprende las vocales, el abecedario, las sílabas y tus primeras palabras con Elly.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e3f3ff",
+  "theme_color": "#cdeaff",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

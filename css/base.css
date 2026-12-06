@@ -1,0 +1,145 @@
+/* ==========================================================
+   Base: variables, reset, tipografía y cielo decorativo
+   ========================================================== */
+
+/*
+ * Tipografía: se usa la primera fuente disponible de la pila.
+ * Para una letra escolar ideal (a y g de un solo piso), descarga Andika
+ * (SIL Open Font License) en fonts/Andika-Regular.woff2 y añade
+ *   url("../fonts/Andika-Regular.woff2") format("woff2")
+ * a la lista src de abajo. Ver README.
+ */
+@font-face {
+  font-family: "Andika";
+  src: local("Andika"), local("Andika Regular"), local("Andika-Regular");
+  font-display: swap;
+}
+
+:root {
+  /* Arcoíris pastel: un color por mundo (+ tono profundo para sombras y acentos) */
+  --w1: #ffb3ba; --w1-deep: #ef7686;   /* rosa-coral · vocales */
+  --w2: #ffd2a1; --w2-deep: #f09a45;   /* naranja · abecedario */
+  --w3: #fff09c; --w3-deep: #e2b923;   /* amarillo · sílabas */
+  --w4: #bdecb6; --w4-deep: #5cbf68;   /* verde · palabras */
+  --w5: #b5dbff; --w5-deep: #4f9fe8;   /* azul · juegos */
+  --w6: #dccbff; --w6-deep: #9877e6;   /* violeta · premios */
+
+  --ink: #4b3f5c;
+  --ink-soft: #8a7d9c;
+  --paper: #fffdf8;
+  --sky-top: #c9e8ff;
+  --sky-bottom: #fff3f8;
+
+  --radius: 28px;
+  --lift: 0 6px 0 rgba(75, 63, 92, .13), 0 12px 24px rgba(75, 63, 92, .10);
+  --lift-sm: 0 4px 0 rgba(75, 63, 92, .13), 0 8px 16px rgba(75, 63, 92, .08);
+
+  --font: "Andika", "Nunito", "Quicksand", "Comic Neue", "Baloo 2", "Varela Round",
+          "Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+
+  --topbar-h: 76px;
+  --dock-w: clamp(92px, 15vmin, 138px);
+
+  --world: var(--w6);
+  --world-deep: var(--w6-deep);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-top) 0%, #e3f3ff 45%, var(--sky-bottom) 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  font-weight: 700;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 4px solid var(--w5-deep); outline-offset: 4px; }
+
+[hidden] { display: none !important; }
+
+.icon { width: 100%; height: 100%; display: block; }
+svg { overflow: visible; }
+
+.noscript {
+  position: fixed; inset: auto 16px 16px 16px; z-index: 100;
+  background: #fff; padding: 16px; border-radius: 16px; text-align: center;
+}
+
+/* ---------- Capas ---------- */
+
+#sky     { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#topbar  { position: fixed; top: 0; left: 0; right: 0; z-index: 6; }
+#app     {
+  position: fixed;
+  inset: var(--topbar-h) 0 0 0;
+  z-index: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px max(14px, env(safe-area-inset-right)) calc(var(--dock-w) * 1.35 + 16px) max(14px, env(safe-area-inset-left));
+  outline: none;
+}
+#elly-dock { position: fixed; z-index: 5; }
+#overlay   { position: relative; z-index: 10; }
+
+/* En pantallas apaisadas Elly ocupa una columna a la izquierda */
+@media (min-aspect-ratio: 5/4) and (min-width: 700px) {
+  #app { padding-left: calc(var(--dock-w) + 40px); padding-bottom: 20px; }
+}
+
+/* ---------- Cielo ---------- */
+
+.sun {
+  position: absolute; top: 3vh; right: 5vw;
+  width: 15vmin; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fffbe0, #ffe27a 70%);
+  box-shadow: 0 0 0 2.2vmin rgba(255, 226, 122, .25), 0 0 0 4.5vmin rgba(255, 226, 122, .12);
+  animation: sunGlow 6s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute; width: 24vmin; height: 7vmin;
+  background: #fff; border-radius: 999px; opacity: .92;
+  animation: drift 70s linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: ""; position: absolute; background: #fff; border-radius: 50%;
+}
+.cloud::before { width: 10vmin; height: 10vmin; left: 3.5vmin; top: -5vmin; }
+.cloud::after  { width: 13vmin; height: 13vmin; left: 9.5vmin; top: -7.5vmin; }
+.cloud.c1 { top: 14vh; left: -30vmin; animation-duration: 80s; }
+.cloud.c2 { top: 36vh; left: -30vmin; animation-duration: 110s; animation-delay: -55s; transform: scale(.7); opacity: .8; }
+.cloud.c3 { top: 8vh;  left: -30vmin; animation-duration: 95s; animation-delay: -20s; transform: scale(.55); opacity: .7; }
+
+.twinkle {
+  position: absolute; width: 3.2vmin; aspect-ratio: 1; background: #fff3a6;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: twinkle 3s ease-in-out infinite;
+}
+.twinkle.t1 { top: 22vh; left: 12vw; }
+.twinkle.t2 { top: 10vh; left: 55vw; animation-delay: -1s; width: 2.4vmin; }
+.twinkle.t3 { top: 48vh; right: 8vw; animation-delay: -2s; }
+
+.hill {
+  position: absolute; bottom: -12vh; border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.hill.h1 { left: -15vw; width: 75vw; height: 26vh; background: #d6f3cf; }
+.hill.h2 { right: -20vw; width: 85vw; height: 22vh; background: #c6edbd; }

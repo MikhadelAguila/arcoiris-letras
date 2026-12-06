@@ -1,0 +1,55 @@
+/* ==========================================================
+   Animaciones (suaves y cortas). Se desactivan con reduced-motion.
+   ========================================================== */
+
+@keyframes fadeIn   { from { opacity: 0; } }
+@keyframes popIn    { from { opacity: 0; transform: scale(.6); } }
+@keyframes pop      { 40% { transform: scale(1.18); } }
+@keyframes bump     { 30% { transform: scale(1.25) rotate(-6deg); } 60% { transform: scale(.95); } }
+@keyframes wiggle   { 20% { transform: rotate(-8deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(3deg); } }
+@keyframes glow     { from { box-shadow: 0 0 0 0 rgba(255, 211, 77, .9), 0 6px 0 var(--world-deep); transform: scale(1); }
+                      to   { box-shadow: 0 0 0 14px rgba(255, 211, 77, .25), 0 6px 0 var(--world-deep); transform: scale(1.08); } }
+@keyframes pulse    { 50% { transform: scale(1.08); } }
+@keyframes spin     { to { transform: rotate(360deg); } }
+@keyframes hold     { to { box-shadow: 0 0 0 12px var(--w6); background: var(--w6); } }
+
+@keyframes worldIn  { from { opacity: 0; transform: translate(-50%, -20%) scale(.4); } }
+@keyframes floaty   { 50% { margin-top: -6px; } }
+@keyframes letterIn { from { opacity: 0; transform: translateY(-40px) scale(.5); } }
+@keyframes pointUp  { 50% { transform: translateY(-14px); } }
+@keyframes bubbleIn { from { opacity: 0; transform: scale(.7); } }
+
+@keyframes starIn   { 0% { opacity: 0; transform: scale(.2) rotate(-180deg); } 70% { transform: scale(1.15) rotate(10deg); } }
+@keyframes stickerIn{ from { opacity: 0; transform: scale(.2) rotate(-40deg); } }
+@keyframes fall     { to { transform: translateY(110vh) rotate(720deg); } }
+@keyframes burst    { from { transform: translate(0, 0) scale(.3); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+
+@keyframes drift    { to { left: 110vw; } }
+@keyframes twinkle  { 50% { transform: scale(.55); opacity: .6; } }
+@keyframes sunGlow  { 50% { transform: scale(1.05) rotate(8deg); } }
+
+/* Elly */
+@keyframes breathe  { 50% { transform: scale(1.015, .985); } }
+@keyframes blink    { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes talk     { from { transform: scaleY(.3); } to { transform: scaleY(1.05); } }
+@keyframes sway     { 50% { transform: rotate(5deg); } }
+@keyframes jump     { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+@keyframes hop      { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+@keyframes flapL    { to { transform: rotate(-10deg); } }
+@keyframes flapR    { to { transform: rotate(10deg); } }
+@keyframes wave     { from { transform: rotate(-12deg); } to { transform: rotate(18deg); } }
+
+.pop    { animation: pop .45s ease; }
+.wiggle { animation: wiggle .55s ease; }
+
+#elly-dock.mood-celebrate .elly-btn { animation: pop .6s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+  }
+  .cloud { display: none; }
+}
